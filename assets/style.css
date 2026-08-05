@@ -1,0 +1,133 @@
+/*
+style.css
+---------
+Injected once at app startup (see utils/helper.py -> load_css()).
+Goal: move away from "default Streamlit gray" toward a dark,
+fintech-dashboard aesthetic (think: Stripe/Revolut dashboards) using
+CSS variables so Sprint 8's light/dark theme toggle only has to swap
+these variable values, not rewrite every rule.
+*/
+
+:root {
+    --bg-primary: #0f1117;
+    --bg-secondary: #171a23;
+    --bg-card: #1c1f2b;
+    --border-color: #2a2e3d;
+    --text-primary: #f5f6fa;
+    --text-secondary: #9098ab;
+    --accent-blue: #4f7cff;
+    --accent-green: #2ecc84;
+    --accent-red: #ff5c5c;
+    --accent-yellow: #ffb84f;
+    --radius: 14px;
+}
+
+/* App background */
+.stApp {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background-color: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+}
+
+/* Top nav brand block (used in app.py) */
+.brand-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0 18px 0;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 16px;
+}
+.brand-bar .brand-icon { font-size: 28px; }
+.brand-bar .brand-text { font-size: 18px; font-weight: 700; color: var(--text-primary); }
+.brand-bar .brand-sub { font-size: 11px; color: var(--text-secondary); }
+
+/* KPI cards (Dashboard) */
+.kpi-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    height: 100%;
+}
+.kpi-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+}
+.kpi-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+.kpi-delta-up { color: var(--accent-green); font-size: 13px; font-weight: 600; }
+.kpi-delta-down { color: var(--accent-red); font-size: 13px; font-weight: 600; }
+
+/* Generic content card (charts, tables, forms sit inside these) */
+.content-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.content-card h4 {
+    margin-top: 0;
+    font-size: 15px;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Status pills (card status, transaction type, etc.) */
+.pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.pill-green { background: rgba(46,204,132,0.15); color: var(--accent-green); }
+.pill-red { background: rgba(255,92,92,0.15); color: var(--accent-red); }
+.pill-yellow { background: rgba(255,184,79,0.15); color: var(--accent-yellow); }
+.pill-blue { background: rgba(79,124,255,0.15); color: var(--accent-blue); }
+
+/* Buttons */
+.stButton > button {
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 18px;
+    font-weight: 600;
+    transition: opacity 0.15s ease;
+}
+.stButton > button:hover {
+    opacity: 0.85;
+    color: white;
+}
+
+/* Tighten default Streamlit block spacing so the dashboard feels dense
+   and information-rich rather than airy/blog-like */
+.block-container {
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+}
+
+/* Remove Streamlit's default "hosted" chrome for a more standalone,
+   product-like feel */
+#MainMenu, footer {
+       visibility: hidden;
+   }
+   header {
+       background: transparent;
+   }
+   [data-testid="stToolbar"] {
+       visibility: hidden;
+   }
